@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Notes</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="container">
+  <header class="app-header">
+    <div>
+      <h1>Quick Notes</h1>
+      <p class="subtitle">Capture thoughts quickly. Notes are saved automatically to your local SQLite database.</p>
+    </div>
+    <span id="note-count" class="badge">0 notes</span>
+  </header>
+
+  <section class="card composer-card" aria-label="Create a new note">
+    <form id="note-form" novalidate>
+      <div class="label-row">
+        <label for="note-text">New note</label>
+        <span id="char-count" class="muted">0 / 1000</span>
+      </div>
+      <textarea id="note-text" rows="4" maxlength="1000" placeholder="Write something..."></textarea>
+      <div class="form-actions">
+        <button type="submit" id="save">Save Note</button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="notes-section" aria-label="Saved notes">
+    <h2>Saved notes</h2>
+    <p id="empty" class="empty-state muted">No notes yet. Write your first note above!</p>
+    <ul id="notes"></ul>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
